@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Alumni - FKOM UNIKU</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            background-color: #f4f4f4;
+        }
+
+        header, footer {
+            background-color: rgba(128, 128, 128, 0.393);
+            padding: 15px;
+        }
+
+        a { text-decoration: none; color: #333; margin: 0 10px; font-weight: bold; }
+        a:hover { color: blue; }
+
+        .search-container {
+            margin: 20px auto;
+        }
+        
+        #searchInput {
+            padding: 10px;
+            width: 50%;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        .alumni-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .alumni-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            width: 300px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .alumni-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            cursor: pointer;
+        }
+
+        .alumni-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        h2 { margin: 10px 0 5px 0; font-size: 24px; }
+        .major { color: #666; font-style: italic; margin-bottom: 15px; }
+        
+        table {
+            width: 100%;
+            text-align: left;
+            font-size: 14px;
+            border-collapse: collapse;
+        }
+        
+        th { background-color: #eee; padding: 5px; }
+        td { border-bottom: 1px solid #eee; padding: 5px; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#">Home</a> | 
+        <a href="#">Alumni List</a> | 
+        <a href="#">Contact</a> | 
+        <a href="#">About</a>
+        <hr>
+    </header> 
+
+    <h1>Daftar Profil Alumni</h1>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Cari berdasarkan Nama atau Jurusan..." onkeyup="filterAlumni()">
+    </div>
+
+    <div class="alumni-container" id="alumniList">
+    </div>
+
+    <footer>
+        <hr>
+        <p>&copy;Copyright 2025 @FKOM UNIKU</p>
+        <hr>
+    </footer>
+
+    <script>
+        const dataAlumni = [
+            {
+                nama: "Wawang Azraki",
+                status: "Mahasiswa",
+                jurusan: "Sistem Informasi",
+                img: "https://fkom.uniku.ac.id/wp-content/uploads/2023/01/SI-1.png",
+                skill: "HTML (Expert), CSS (Beginner)",
+                pengalaman: "Magang BUMN, Leader Komunitas"
+            },
+            {
+                nama: "Siti Aminah",
+                status: "Alumni 2024",
+                jurusan: "Teknik Informatika",
+                img: "https://fkom.uniku.ac.id/wp-content/uploads/2023/01/SI-1.png",
+                skill: "Python, Data Analysis",
+                pengalaman: "Freelance Web Dev, Hackathon Winner"
+            },
+            {
+                nama: "Budi Santoso",
+                status: "Mahasiswa",
+                jurusan: "Desain Komunikasi Visual",
+                img: "https://fkom.uniku.ac.id/wp-content/uploads/2023/01/SI-1.png",
+                skill: "Adobe Illustrator, UI/UX",
+                pengalaman: "Ketua BEM, Desainer Poster"
+            }
+        ];
+
+        const container = document.getElementById('alumniList');
+
+        function renderAlumni(data) {
+            container.innerHTML = "";
+
+            if (data.length === 0) {
+                container.innerHTML = "<p>Data tidak ditemukan.</p>";
+                return;
+            }
+
+            data.forEach(mhs => {
+                const cardHTML = `
+                    <div class="alumni-card">
+                        <img src="${mhs.img}" alt="Foto ${mhs.nama}">
+                        <h2>${mhs.nama}</h2>
+                        <div class="major">${mhs.jurusan}</div>
+                        <p>Status: ${mhs.status}</p>
+                        
+                        <table>
+                            <tr><th>Skill Utama</th></tr>
+                            <tr><td>${mhs.skill}</td></tr>
+                            <tr><th>Highlight</th></tr>
+                            <tr><td>${mhs.pengalaman}</td></tr>
+                        </table>
+                    </div>
+                `;
+                container.innerHTML += cardHTML;
+            });
+        }
+
+        function filterAlumni() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase();
+
+            const filteredData = dataAlumni.filter(item => {
+                return item.nama.toLowerCase().includes(filter) || 
+                       item.jurusan.toLowerCase().includes(filter);
+            });
+
+            renderAlumni(filteredData);
+        }
+
+        renderAlumni(dataAlumni);
+
+    </script>
+</body>
+</html>
